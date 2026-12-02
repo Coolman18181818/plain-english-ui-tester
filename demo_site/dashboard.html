@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Intern Portal - Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="card">
+    <h1 id="welcome">Welcome</h1>
+    <p>Applications submitted: <strong id="app-count">3</strong></p>
+    <table>
+      <tr><th>Company</th><th>Role</th><th>Status</th></tr>
+      <tr><td>Alpha Logistics</td><td>Automation Engineer Intern</td><td>Interview</td></tr>
+      <tr><td>Beta Analytics</td><td>Data Intern</td><td>Applied</td></tr>
+      <tr><td>Gamma Software</td><td>Software Engineer Intern</td><td>Applied</td></tr>
+    </table>
+    <button id="logout-btn" type="button">Log out</button>
+  </main>
+
+  <script>
+    const user = sessionStorage.getItem("user");
+    if (!user) {
+      window.location.href = "login.html";
+    }
+    document.getElementById("welcome").textContent = "Welcome, " + user;
+
+    // PLANTED BUG (on purpose, for the demo): the logout button should go back
+    // to login.html, but it points to a page that does not exist.
+    document.getElementById("logout-btn").addEventListener("click", function () {
+      sessionStorage.removeItem("user");
+      window.location.href = "logged-out.html";
+    });
+  </script>
+</body>
+</html>

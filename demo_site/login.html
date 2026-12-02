@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Intern Portal - Login</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="card">
+    <h1>Intern Portal</h1>
+    <p class="hint">Sign in to view your internship applications.</p>
+
+    <label for="username">Username</label>
+    <input id="username" name="username" type="text" autocomplete="off">
+
+    <label for="password">Password</label>
+    <input id="password" name="password" type="password">
+
+    <button id="login-btn" type="button">Log in</button>
+    <p id="error" class="error" hidden>Invalid username or password</p>
+  </main>
+
+  <script>
+    document.getElementById("login-btn").addEventListener("click", function () {
+      const user = document.getElementById("username").value.trim();
+      const pass = document.getElementById("password").value;
+      if (user === "student" && pass === "intern2026") {
+        sessionStorage.setItem("user", user);
+        window.location.href = "dashboard.html";
+      } else {
+        document.getElementById("error").hidden = false;
+      }
+    });
+  </script>
+</body>
+</html>
